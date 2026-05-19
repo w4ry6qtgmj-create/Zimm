@@ -1,0 +1,7 @@
+.env
+node_modules/
+trades.csv
+safety-check-log.json
+.railway/
+npm-debug.log*
+.DS_Store

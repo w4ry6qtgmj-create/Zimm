@@ -1,0 +1,31 @@
+{
+  "name": "vwap-rsi-ema-scalper",
+  "description": "Demo 1-minute scalping strategy: long when price is above VWAP, RSI(3) is overbought (momentum), and EMA(8) is above VWAP (short-term uptrend).",
+  "symbol": "BTC/USDT",
+  "timeframe": "1m",
+  "side": "buy",
+  "indicators": [
+    { "id": "vwap", "type": "vwap" },
+    { "id": "rsi3", "type": "rsi", "period": 3, "source": "close" },
+    { "id": "ema8", "type": "ema", "period": 8, "source": "close" }
+  ],
+  "entry": {
+    "logic": "all",
+    "conditions": [
+      { "left": "close", "op": ">", "right": "vwap", "desc": "Price is above VWAP" },
+      { "left": "rsi3", "op": ">", "right": 70, "desc": "RSI(3) is above 70 (upward momentum)" },
+      { "left": "ema8", "op": ">", "right": "vwap", "desc": "EMA(8) is above VWAP (short-term uptrend)" }
+    ]
+  },
+  "exit": {
+    "logic": "any",
+    "conditions": [
+      { "left": "close", "op": "<", "right": "vwap", "desc": "Price falls back below VWAP" },
+      { "left": "rsi3", "op": "<", "right": 30, "desc": "RSI(3) drops below 30 (momentum lost)" }
+    ]
+  },
+  "risk": {
+    "stop_loss_pct": 1.5,
+    "take_profit_pct": 3.0
+  }
+}
