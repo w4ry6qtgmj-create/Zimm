@@ -48,21 +48,20 @@ Type 'done' when you're ready."
 
 ---
 
-## STEP 1 — Clone the repository
+## STEP 1 — Install dependencies
 
-Run the following commands:
+Run:
 
 ```bash
-git clone https://github.com/jackson-video-resources/claude-tradingview-mcp-trading
-cd claude-tradingview-mcp-trading
+npm install
 ```
 
-Confirm the clone succeeded and list the files so the user can see what's there.
+Confirm it completes without errors and list the files so the user can see what's there.
 
 Tell the user: "Welcome. I'm going to walk you through setting up your automated
-trading bot. By the end of this, you'll have a bot running on a schedule that reads
-your TradingView chart, checks your strategy conditions, and executes trades on your
-exchange automatically. Let's go."
+trading bot. By the end of this, you'll have a bot running on a schedule that checks
+your strategy conditions against live market data and executes trades on your exchange
+automatically. Let's go."
 
 ---
 
@@ -203,29 +202,7 @@ market is doing. These are your guardrails."
 
 ---
 
-## STEP 3 — Connect TradingView
-
-Tell the user: "Now we need TradingView connected to Claude via the MCP. This was
-covered in the previous video — if you haven't set that up yet, watch that first
-then come back here:
-
-**Previous video:** https://youtu.be/vIX6ztULs4U
-
-If you already have it set up, run `tv_health_check` in Claude Code.
-If it returns `cdp_connected: true` — you're good. Type 'connected' to continue.
-
-**Windows or Linux?** Setup is slightly different. Instructions are in the GitHub:
-- Windows: https://github.com/jackson-video-resources/claude-tradingview-mcp-trading/blob/main/docs/setup-windows.md
-- Linux: https://github.com/jackson-video-resources/claude-tradingview-mcp-trading/blob/main/docs/setup-linux.md"
-
-**[PAUSE — wait for the user to confirm TradingView is connected]**
-
-Once they confirm, run `tv_health_check` to verify the connection is live.
-If it fails, help them troubleshoot before continuing.
-
----
-
-## STEP 4 — Choose your strategy
+## STEP 3 — Choose your strategy
 
 Ask the user:
 
@@ -330,7 +307,7 @@ conditions, not a generic template."
 
 ---
 
-## STEP 5 — Deploy to Railway (run the bot 24/7 in the cloud)
+## STEP 4 — Deploy to Railway (run the bot 24/7 in the cloud)
 
 Tell the user: "Now let's get this running in the cloud so it works even when your
 laptop is closed. We'll use Railway for this."
@@ -408,7 +385,7 @@ And it goes live."
 
 ---
 
-## STEP 6 — Tax accounting setup
+## STEP 5 — Tax accounting setup
 
 Tell the user: "Every trade your bot places is automatically recorded in a spreadsheet
 called `trades.csv`. It was created the moment you ran the bot for the first time —
@@ -428,7 +405,7 @@ Google Sheets, Excel, or your accounting software. Nothing to reconstruct — it
 Show them the exact path (it will have been printed to the terminal at startup):
 
 ```
-📄 Trade log: /path/to/claude-tradingview-mcp-trading/trades.csv
+📄 Trade log: /path/to/Zimm/trades.csv
 ```
 
 Tell them: "Open it right now in Google Sheets or Excel. You'll notice there's already
@@ -449,7 +426,7 @@ This prints your total trades, total volume, and estimated fees paid to date."
 
 ---
 
-## STEP 7 — Explain the safety check conditions
+## STEP 6 — Explain the safety check conditions
 
 Before running the bot, read their `rules.json` and tell them exactly what their
 safety check will be checking — in plain English.
@@ -472,7 +449,7 @@ is specific to their strategy — not a generic filter.
 
 ---
 
-## STEP 8 — Watch it run
+## STEP 7 — Watch it run
 
 Run the bot once right now so they can see it working:
 
