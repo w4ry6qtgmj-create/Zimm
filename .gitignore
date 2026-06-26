@@ -2,6 +2,8 @@
 node_modules/
 trades.csv
 safety-check-log.json
+audit-log.jsonl
+risk-state.json
 .railway/
 npm-debug.log*
 .DS_Store

@@ -1,0 +1,31 @@
+{
+  "account_label": "Topstep-style 50K evaluation (example)",
+  "account_type": "evaluation",
+  "starting_balance": 50000,
+  "profit_target": 3000,
+  "max_trailing_drawdown": 2000,
+  "trailing_type": "intraday_peak",
+  "daily_loss_limit": 1000,
+  "max_contracts_per_trade": 5,
+  "max_open_positions": 1,
+  "max_risk_per_trade_usd": 300,
+  "max_trades_per_day": 10,
+  "default_stop_ticks": 40,
+  "default_target_ticks": 80,
+  "flatten_buffer_usd": 100,
+  "trading_hours": {
+    "start": "09:30",
+    "end": "15:55",
+    "timezone": "America/New_York"
+  },
+  "instruments": {
+    "MNQ": { "tick_size": 0.25, "tick_value": 0.5, "name": "Micro E-mini Nasdaq-100" },
+    "MES": { "tick_size": 0.25, "tick_value": 1.25, "name": "Micro E-mini S&P 500" },
+    "MYM": { "tick_size": 1.0, "tick_value": 0.5, "name": "Micro E-mini Dow" },
+    "M2K": { "tick_size": 0.1, "tick_value": 0.5, "name": "Micro E-mini Russell 2000" },
+    "NQ": { "tick_size": 0.25, "tick_value": 5.0, "name": "E-mini Nasdaq-100" },
+    "ES": { "tick_size": 0.25, "tick_value": 12.5, "name": "E-mini S&P 500" },
+    "MGC": { "tick_size": 0.1, "tick_value": 1.0, "name": "Micro Gold" },
+    "MCL": { "tick_size": 0.01, "tick_value": 1.0, "name": "Micro Crude Oil" }
+  }
+}
